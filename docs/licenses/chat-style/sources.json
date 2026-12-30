@@ -1,0 +1,16 @@
+[
+  {
+    "repo": "https://github.com/op7418/Humanizer-zh",
+    "retrieved": "2026-12-11",
+    "skill_sha256": "95627fd4437d886f98032ccc62d79136e6310f1fc04e354bb86431795ff206df",
+    "license_sha256": "aa00e74769e1b9d8e7fa7094dbfcca9b129a0ded6dce1cf4da050b99146d2fa7",
+    "use": "adapted expression principles; original files were not loaded as executable instructions"
+  },
+  {
+    "repo": "https://github.com/chang416/im-human",
+    "retrieved": "2026-12-11",
+    "skill_sha256": "ca57109168a4a8fb66f6317158d57777ef9154173e798fac70e31a65800dbf33",
+    "license_sha256": "38143f0897a4ccd1bb97126fa83f14769ae4a333627c192ea14e729a3743ca29",
+    "use": "adapted expression principles; original files were not loaded as executable instructions"
+  }
+]

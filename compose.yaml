@@ -1,0 +1,25 @@
+name: rokid-pa
+services:
+  postgres:
+    init: true
+    image: pgvector/pgvector:pg18-trixie
+    pull_policy: never
+    environment:
+      POSTGRES_USER: pa
+      POSTGRES_PASSWORD: pa-local-dev
+      POSTGRES_DB: pa
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ${PA_STORAGE_ROOT:-/mnt/pa-data/rokid-pa}/data/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pa", "-d", "pa", "-t", "3"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.242.0/24

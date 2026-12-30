@@ -1,0 +1,13 @@
+{
+  "timezone": "Asia/Shanghai",
+  "reference_time": "2026-12-11T17:00:00+08:00",
+  "poster": {
+    "name": "合成展览",
+    "last_entry": "2026-12-11T18:30:00+08:00",
+    "source": "fixture://exhibition"
+  },
+  "work_ends_at": "2026-12-11T17:30:00+08:00",
+  "travel_minutes": 35,
+  "arrival_buffer_minutes": 10,
+  "expected_departure": "2026-12-11T17:45:00+08:00"
+}

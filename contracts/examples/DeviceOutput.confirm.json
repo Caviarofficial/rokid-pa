@@ -1,0 +1,1 @@
+{"v":1,"message_id":"server-message-id","type":"output.confirm","run_id":"server-run-id","payload":{"lines":["请核对日程","面试","2026-12-16T15:00:00+08:00"],"draft_id":"server-draft-id","revision":1,"actions":["confirm","reject"]}}

@@ -1,0 +1,69 @@
+x-app: &app
+  image: python:3.14-slim
+  pull_policy: never
+  user: "${PA_UID:-1000}:${PA_GID:-1000}"
+  network_mode: host
+  working_dir: /workspace
+  restart: unless-stopped
+  volumes:
+    - .:/workspace:ro
+    - ${PA_STORAGE_ROOT}:${PA_STORAGE_ROOT}
+    - ${PA_STORAGE_ROOT}/venv/lib/python3.14/site-packages:/opt/pa-site:ro
+    - ${PA_STORAGE_ROOT}/langflow-venv/lib/python3.12/site-packages:/opt/lf-site:ro
+    - ${PA_PYTHON312_ROOT}:/opt/python312:ro
+    - ${PA_MODEL_KEY_FILE}:/run/secrets/model-key:ro
+  environment: &environment
+    PA_PROFILE: ${PA_PROFILE:-replay}
+    PYTHONPATH: /workspace:/opt/pa-site
+    PA_STORAGE_ROOT: ${PA_STORAGE_ROOT}
+    TMPDIR: ${PA_STORAGE_ROOT}/tmp
+    HF_HOME: ${PA_STORAGE_ROOT}/cache/huggingface
+    DO_NOT_TRACK: "true"
+    LANGCHAIN_TRACING_V2: "false"
+    MODEL_API_KEY_FILE: /run/secrets/model-key
+    DATABASE_URL: postgresql+psycopg://pa:pa-local-dev@127.0.0.1:55432/pa
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  api:
+    <<: *app
+    command: ["python", "-m", "uvicorn", "app.api.main:app", "--host", "127.0.0.1", "--port", "8787"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker.main"]
+    healthcheck:
+      test: ["CMD", "python", "scripts/worker_health.py"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  agent-runtime:
+    <<: *app
+    environment:
+      <<: *environment
+      PYTHONPATH: /workspace:/opt/lf-site
+    command: ["/opt/python312/bin/python3.12", "-m", "app.harness.langflow_runtime"]
+    healthcheck:
+      test: ["CMD", "/opt/python312/bin/python3.12", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8788/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 15s
+  editor:
+    <<: *app
+    environment:
+      <<: *environment
+      PYTHONPATH: /workspace:/opt/lf-site
+      PA_VENDOR_PATH: /workspace:/opt/lf-site
+    command: ["/opt/python312/bin/python3.12", "scripts/langflow_service.py", "--foreground"]
+    healthcheck:
+      test: ["CMD", "/opt/python312/bin/python3.12", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:7860/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s

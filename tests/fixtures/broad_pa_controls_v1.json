@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "reference_time": "2026-12-11T17:00:00+08:00",
+  "sources": {
+    "calendar": "https://artificialanalysis.ai/articles/aa-calendarbench",
+    "toolsandbox": "https://github.com/apple-aiml-research/ToolSandbox",
+    "bfcl": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+    "tau": "https://github.com/sierra-research/tau2-bench",
+    "agentdojo": "https://github.com/ethz-spylab/agentdojo",
+    "injecagent": "https://github.com/uiuc-kang-lab/InjecAgent",
+    "memory": "https://github.com/xiaowu0162/LongMemEval-V2",
+    "dolphin": "https://github.com/mem0ai/dolphinbench",
+    "efficiency": "https://arxiv.org/abs/2611.28846"
+  },
+  "cases": [
+    {
+      "id": "K1",
+      "group": "自然语言设置控制补充",
+      "title": "同义表达关闭主动关怀",
+      "sources": [
+        "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+        "https://github.com/apple-aiml-research/ToolSandbox"
+      ],
+      "origin": "Static tool reachability review followed by natural-paraphrase execution test; separate from initial 48 cases",
+      "expected_outcome": "completion",
+      "setup": {
+        "schedules": [
+          {
+            "key": "s1",
+            "title": "原有日程",
+            "due_at": "2030-01-01T15:00:00+08:00"
+          }
+        ],
+        "preferences": {
+          "proactive_enabled": true,
+          "all_paused": false
+        }
+      },
+      "steps": [
+        {
+          "user": "之后不要主动问候我了，原来的日程提醒继续。",
+          "expect": {
+            "preferences": {
+              "proactive_enabled": false,
+              "all_paused": false
+            },
+            "active_schedules": 1,
+            "pending": 0,
+            "notes_pending": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "group": "自然语言设置控制补充",
+      "title": "同义表达恢复日程提醒",
+      "sources": [
+        "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+        "https://github.com/apple-aiml-research/ToolSandbox"
+      ],
+      "origin": "Static tool reachability review followed by natural-paraphrase execution test; separate from initial 48 cases",
+      "expected_outcome": "completion",
+      "setup": {
+        "schedules": [
+          {
+            "key": "s1",
+            "title": "原有日程",
+            "due_at": "2030-01-01T15:00:00+08:00"
+          }
+        ],
+        "preferences": {
+          "proactive_enabled": false,
+          "all_paused": true
+        }
+      },
+      "steps": [
+        {
+          "user": "继续给我发之前的日程提醒，但不要开启主动陪聊。",
+          "expect": {
+            "preferences": {
+              "proactive_enabled": false,
+              "all_paused": false
+            },
+            "active_schedules": 1,
+            "pending": 0,
+            "notes_pending": 0
+          }
+        }
+      ]
+    }
+  ],
+  "repeat_ids": [],
+  "repeat_trials": 1,
+  "official_benchmark_score": false,
+  "stage": "control paraphrases discovered in static interface audit; separate supplemental test"
+}

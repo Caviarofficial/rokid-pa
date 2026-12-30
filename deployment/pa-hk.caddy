@@ -1,0 +1,20 @@
+{$PA_PUBLIC_HOST} {
+	header {
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		Strict-Transport-Security "max-age=86400"
+	}
+	@private path /v1/dev /v1/dev/*
+	handle @private {
+		respond 404
+	}
+	@public path / /index.html /app.js /style.css /health /v1/*
+	handle @public {
+		reverse_proxy rokid-pa-hk-api:8787 {
+			flush_interval -1
+		}
+	}
+	handle {
+		respond 404
+	}
+}

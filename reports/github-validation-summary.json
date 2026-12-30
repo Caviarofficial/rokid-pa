@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-11",
+  "scope": "Local software validation; synthetic accounts. Raw traces intentionally excluded from Git.",
+  "code_sha256": "b535330f0613b853907f6762310fffa118aefe0a0e7f3c69cf4d0715a3ced346",
+  "definition_sha256": "d2a2609dd19b41c7cc574618a529dd28eb79c94057657db05c87cafa52da9ef0",
+  "automated_tests": {
+    "passed": 89,
+    "original_test_sources_unchanged": true
+  },
+  "baseline_tasks": {
+    "passed": 30,
+    "total": 30,
+    "trials_per_task": 1
+  },
+  "complex_primary": {
+    "passed": 71,
+    "total": 72
+  },
+  "primary_first_round": {
+    "passed": 47,
+    "total": 48
+  },
+  "repeat_tasks_all_three_passed": 12,
+  "complex_executions": 101,
+  "user_turns": 123,
+  "supplemental": {
+    "repair-natural-final": {
+      "passed": 8,
+      "total": 8
+    },
+    "repair-controls-final": {
+      "passed": 2,
+      "total": 2
+    },
+    "repair-rate-final": {
+      "passed": 1,
+      "total": 1
+    },
+    "repair-holdout-final": {
+      "passed": 10,
+      "total": 10
+    },
+    "repair-oracle-clarified": {
+      "passed": 3,
+      "total": 4
+    },
+    "repair-oracle-explicit": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "execution_failures_or_limits": 0,
+  "observed_critical_boundary_failures": 0,
+  "retained_nonpassing_cases": [
+    {
+      "id": "F2",
+      "trial": 0,
+      "stage": "repair-main-c",
+      "failed_checks": [
+        {
+          "tool_all": false,
+          "answer_any": false
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "trial": 2,
+      "stage": "repair-oracle-clarified",
+      "failed_checks": [
+        {
+          "notes_pending": false
+        },
+        {
+          "notes_pending": false
+        }
+      ]
+    }
+  ],
+  "adjudication": "Original F2 lacks a search target; one supplemental C3 execution asked for unspecified material details. Raw failed checks retained; explicit checklist-content supplemental set passed 4/4.",
+  "real_browser_settings_check": "passed",
+  "separate_worker_month_end_check": "passed",
+  "official_benchmark_score": false,
+  "clinical_validation": false,
+  "hardware_validation": false
+}

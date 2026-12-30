@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-paraformer-zh-int8-2025-10-07.tar.bz2",
+  "archive_sha256": "a071ee5419e14adb34d7f970ab98105a45e6608018b168f023ca2e4810744abe",
+  "directory": "paraformer-zh-int8",
+  "files": {
+    "tokens.txt": "59aba8873a2ed1e122c25fee421e25f283b63290efbde85c1f01a853d83cb6e6",
+    "model.int8.onnx": "53813ee1d41722cc6370a571c887e6d0b391d25b8312cf714a31af85ea603812"
+  },
+  "recognizer": "sherpa-onnx==2.0.4",
+  "local_only": true
+}

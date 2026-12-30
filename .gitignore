@@ -1,0 +1,72 @@
+# Local configuration and credentials
+.env*
+!.env.example
+.envrc
+**/keys/
+**/secrets/
+**/private/
+**/.ssh/
+**/.config/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+credentials*.json
+*credentials*.local*
+
+# Python and development caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+langflow-venv/
+node_modules/
+.cache/
+*.log
+*.pid
+
+# Runtime assets and user data belong on external storage
+data/
+backups/
+media/
+uploads/
+models/
+cache/
+tmp/
+verification/
+deliverables/
+*.sqlite*
+*.db
+*.dump
+*.bak
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.bin
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.wav
+*.mp3
+*.mp4
+
+# Raw execution traces may contain dialogue, encrypted records and local settings.
+# Keep redistributable licenses, dependency inventories and a sanitized summary.
+reports/*
+!reports/README.md
+!reports/github-validation-summary.json
+!reports/sbom-app.json
+!reports/sbom-langflow.json
+!reports/licenses-app/
+!reports/licenses-langflow/
+
+# Packaged clients and local AIUI project binding
+*.apk
+*.aab
+*.aar
+*.aix
+**/.aix/

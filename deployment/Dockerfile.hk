@@ -1,0 +1,12 @@
+FROM python:3.14-slim AS app
+WORKDIR /workspace
+COPY requirements.lock /workspace/
+RUN python -m pip install --no-cache-dir -r requirements.lock
+COPY app /workspace/app
+COPY flows /workspace/flows
+COPY contracts /workspace/contracts
+COPY web /workspace/web
+COPY scripts/worker_health.py /workspace/scripts/worker_health.py
+
+FROM app AS speech
+RUN python -m pip install --no-cache-dir --only-binary=:all: numpy==2.5.5 sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4

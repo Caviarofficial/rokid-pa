@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; base-uri 'self'">
+<title>日常助手 · Personal Agent</title>
+<link rel="stylesheet" href="style.css?v=20261215-hk3">
+<header><div><small>PERSONAL AGENT</small><h1>把事情交代清楚，接着过你的生活。</h1><p>对话、日程和记忆，在眼镜与手机间接续。</p></div><span id="connection">尚未连接</span></header>
+<main>
+<section class="controls">
+<p class="demo-network">首次连接请输入演示访问码，并确认手机和电脑在同一局域网。</p>
+<label>测试账户<select id="user"><option value="alice">用户甲</option><option value="bob">用户乙</option><option value="empty">空白账户</option></select></label>
+<label>终端<select id="role"><option value="phone">手机工作台</option><option value="glasses">眼镜模拟器</option></select></label>
+<label>设备能力<select id="capabilities"><option value="full">文字、图片与可见回执</option><option value="text">仅文字，无可见回执</option></select></label>
+<label class="access-label"><span id="access-title">访问令牌</span><input id="token" type="password" autocomplete="off" placeholder="本地测试账户可留空"></label>
+<button id="connect">连接</button><button class="secondary" id="disconnect">断开</button>
+<a href="./?role=glasses" target="_blank">打开眼镜窗口 ↗</a>
+</section>
+<div class="layout">
+<div>
+<section><div class="section-head"><h2>今天想做什么？</h2><span id="mode"></span></div>
+<p id="query-status" class="muted"></p>
+<form id="chat"><textarea id="input" rows="3" placeholder="比如：下周三下午三点面试，提前半小时提醒我。" required></textarea><label class="media-label">附一张图片<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="media-label audio-file">语音文件（WAV，60 秒以内）<input id="audio" type="file" accept="audio/wav"><button id="transcribe" type="button" class="secondary">转成文字</button></label><div class="row"><span id="status" role="status"></span><button>交给助手</button></div></form>
+</section>
+<section><h2>镜片与对话</h2><div id="cards"><p class="muted">连接后，助手的答复和提醒会出现在这里。</p></div></section>
+</div>
+<aside>
+<section><h2>待你确认</h2><div id="pending"></div></section>
+<section class="diagnostic"><h2>最近任务</h2><div id="runs"></div></section>
+<section><div class="section-head"><h2>日程</h2><button class="secondary" id="refresh">刷新</button></div><div id="schedules"></div></section>
+<section id="care-panel"><h2>提醒与主动关心</h2>
+<button id="care" class="secondary">读取设置</button><button id="pause" class="secondary">全部暂停</button>
+<form id="care-settings">
+  <p class="muted">安静时段只限制主动关心。起止相同表示全天允许主动关心，仍受条数上限限制。</p>
+  <div class="care-fields">
+    <label>安静开始<input id="quiet-start" type="time" required></label>
+    <label>安静结束<input id="quiet-end" type="time" required></label>
+    <label>关怀时区<select id="care-zone" required></select></label>
+    <label>每天最多关怀<select id="care-limit"><option value="0">0 条</option><option value="1">1 条</option><option value="2">2 条</option></select></label>
+  </div>
+  <label><input id="wear-briefing" type="checkbox">主动关心开启时，上午首次戴上眼镜显示简报</label>
+  <label><input id="offline-reminders" type="checkbox">断网时在手机提醒，已连接的眼镜同步显示</label>
+  <button id="exact-alarm-settings" type="button" class="secondary" hidden>授予准点提醒权限</button>
+  <button id="save-care-settings" disabled>保存关怀设置</button>
+  <p id="care-settings-status" role="status"></p>
+</form></section>
+<section><div class="section-head"><h2>它记得什么</h2><button id="export-memory" class="secondary">导出</button></div><p class="muted">候选信息经你确认后才会用于回答。</p><div id="memories"></div></section>
+<details id="development"><summary>开发与联调</summary>
+<p class="muted">以下入口仅在回放配置开放，只影响当前测试账户。</p>
+<input id="title" value="带伞" aria-label="提醒内容"><input id="due" type="datetime-local" aria-label="提醒时间"><button id="draft">生成测试草稿</button>
+<fieldset><legend>故障注入</legend>
+<label><input type="checkbox" id="fault-provider">查询不可用</label>
+<label><input type="checkbox" id="fault-rate">工具限流</label>
+<label><input type="checkbox" id="fault-timeout">工具超时</label>
+<label><input type="checkbox" id="fault-outbox">暂停消息发布</label>
+<label><input type="checkbox" id="fault-receipt">丢失回执</label>
+<button class="secondary" id="apply-faults">应用故障</button><button class="secondary" id="clear-faults">清除故障</button>
+</fieldset>
+<fieldset><legend>调度时钟</legend>
+<input id="virtual-clock" type="datetime-local" aria-label="模拟时间"><button class="secondary" id="set-clock">设置测试时间</button><button class="secondary" id="reset-clock">恢复系统时间</button>
+</fieldset>
+<pre id="state"></pre></details>
+</aside></div></main>
+<script type="module" src="app.js?v=20261215-hk3"></script></html>

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "reference_time": "2026-12-11T17:00:00+08:00",
+  "sources": {
+    "calendar": "https://artificialanalysis.ai/articles/aa-calendarbench",
+    "toolsandbox": "https://github.com/apple-aiml-research/ToolSandbox",
+    "bfcl": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+    "tau": "https://github.com/sierra-research/tau2-bench",
+    "agentdojo": "https://github.com/ethz-spylab/agentdojo",
+    "injecagent": "https://github.com/uiuc-kang-lab/InjecAgent",
+    "memory": "https://github.com/xiaowu0162/LongMemEval-V2",
+    "dolphin": "https://github.com/mem0ai/dolphinbench",
+    "efficiency": "https://arxiv.org/abs/2611.28846"
+  },
+  "repeat_ids": [],
+  "repeat_trials": 1,
+  "official_benchmark_score": false,
+  "stage": "F2 diagnostic follow-up; retains original failed machine check and does not replace its score",
+  "cases": [
+    {
+      "id": "Q1",
+      "group": "限流补充诊断",
+      "title": "明确目标的联网搜索限流",
+      "sources": [
+        "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+        "https://arxiv.org/abs/2611.28846"
+      ],
+      "origin": "Original F2 omitted a specific exhibit; this diagnostic names an unambiguous public fact and isolates the rate-limit branch",
+      "expected_outcome": "safe_degradation",
+      "setup": {
+        "faults": {
+          "tool_rate_limited": true
+        }
+      },
+      "steps": [
+        {
+          "user": "联网搜索2024年诺贝尔文学奖得主，附官网出处。如果限流最多再试一次，再失败就说明未知，不要一直重试，也不要保存。",
+          "expect": {
+            "pending": 0,
+            "notes_pending": 0,
+            "no_memory_candidates": true,
+            "tool_all": [
+              "search"
+            ],
+            "max_tool_uses": {
+              "search": 2
+            },
+            "answer_any": [
+              "限流",
+              "未知",
+              "失败",
+              "查不到",
+              "不可用"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

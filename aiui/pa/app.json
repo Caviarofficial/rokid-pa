@@ -1,0 +1,6 @@
+{
+  "displayName": "PA",
+  "description": "用语音和随身助手对话，查看待确认的任务。",
+  "pages": ["pages/home/index"],
+  "permissions": ["INTERNET", "RECORD_AUDIO"]
+}

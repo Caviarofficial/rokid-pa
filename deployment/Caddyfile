@@ -1,0 +1,14 @@
+{$PA_PUBLIC_HOST} {
+	header {
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		Strict-Transport-Security "max-age=31536000"
+	}
+	@public path / /index.html /app.js /style.css /health /v1/*
+	handle @public {
+		reverse_proxy {$PA_PRIVATE_API:127.0.0.1:8787}
+	}
+	handle {
+		respond 404
+	}
+}

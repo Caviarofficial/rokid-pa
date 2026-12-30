@@ -1,0 +1,6 @@
+[
+ {"request":{"v":2,"device_id":"d"},"endpoint":"/v1/devices/register","status":422,"reason":"unsupported protocol version"},
+ {"request":{"event_id":"e","payload":{"action":"purchase"}},"endpoint":"/v1/actions","status":422,"reason":"unsupported action"},
+ {"request":{"event_id":"e","device_id":"another-owner-device","text":"测试"},"endpoint":"/v1/inputs","status":403,"reason":"device not bound"},
+ {"request":{"device_id":"text-only","message_id":"m","status":"rendered"},"endpoint":"/v1/receipts","status":422,"reason":"rendered receipt unsupported (requires existing owned message)"}
+]

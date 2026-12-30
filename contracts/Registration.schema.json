@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "Capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "default": true,
+          "title": "Text",
+          "type": "boolean"
+        },
+        "camera": {
+          "default": false,
+          "title": "Camera",
+          "type": "boolean"
+        },
+        "rendered_receipt": {
+          "default": false,
+          "title": "Rendered Receipt",
+          "type": "boolean"
+        },
+        "audio": {
+          "default": false,
+          "title": "Audio",
+          "type": "boolean"
+        }
+      },
+      "title": "Capabilities",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1,
+      "default": 1,
+      "title": "V",
+      "type": "integer"
+    },
+    "device_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Device Id",
+      "type": "string"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/Capabilities"
+    }
+  },
+  "required": [
+    "device_id"
+  ],
+  "title": "Registration",
+  "type": "object"
+}

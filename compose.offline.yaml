@@ -1,0 +1,23 @@
+# Optional verification override. All services share one private network namespace.
+# No host ports; HTTP probes run inside the isolated network via docker exec.
+services:
+  postgres:
+    command: ["postgres", "-p", "55432"]
+    ports: !reset []
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pa", "-d", "pa", "-p", "55432", "-t", "3"]
+  api:
+    network_mode: service:postgres
+    command: ["python", "-m", "uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8787"]
+  worker:
+    network_mode: service:postgres
+  agent-runtime:
+    network_mode: service:postgres
+    command: ["/opt/python312/bin/python3.12", "-m", "uvicorn", "app.harness.langflow_runtime:app", "--host", "0.0.0.0", "--port", "8788"]
+  editor:
+    network_mode: service:postgres
+    environment:
+      PA_BIND_HOST: 0.0.0.0
+networks:
+  default:
+    internal: true

@@ -1,0 +1,129 @@
+name: rokid-pa-hk
+
+x-app: &app
+  image: rokid-pa-hk:local
+  restart: unless-stopped
+  user: "1000:1000"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  env_file:
+    - path: ./private/runtime.env
+      format: raw
+  environment:
+    PA_PROFILE: live
+    PA_QUERY_MODE: live
+    PA_AGENT_ENGINE: direct
+    PA_STORAGE_ROOT: /state
+    PA_SPEECH_RUNTIME_URL: http://speech:8788
+    PA_ENV_FILE: /dev/null
+    MODEL_API_KEY_FILE: /run/pa-private/model.key
+    AMAP_API_KEY_FILE: /run/pa-private/amap.key
+    PYTHONDONTWRITEBYTECODE: "1"
+    PYTHONUNBUFFERED: "1"
+  volumes:
+    - ./state:/state
+    - ./private:/run/pa-private:ro
+  tmpfs:
+    - /tmp:size=64m,mode=1777
+  networks: [backend]
+  depends_on:
+    db:
+      condition: service_healthy
+  pids_limit: 120
+  logging:
+    options: {max-size: "10m", max-file: "3"}
+
+services:
+  api:
+    <<: *app
+    build:
+      context: ./source
+      dockerfile: deployment/Dockerfile.hk
+      target: app
+    command: ["python", "-m", "uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8787", "--no-access-log"]
+    ports: ["127.0.0.1:18787:8787"]
+    networks:
+      backend:
+      edge:
+        aliases: [rokid-pa-hk-api]
+    mem_limit: 650m
+    cpus: 0.65
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker.main"]
+    mem_limit: 320m
+    cpus: 0.4
+    healthcheck:
+      test: ["CMD", "python", "scripts/worker_health.py"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  speech:
+    image: rokid-pa-hk-speech:local
+    build:
+      context: ./source
+      dockerfile: deployment/Dockerfile.hk
+      target: speech
+    command: ["python", "-m", "uvicorn", "app.adapters.speech_service:app", "--host", "0.0.0.0", "--port", "8788", "--no-access-log"]
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PA_STORAGE_ROOT: /speech
+      PYTHONDONTWRITEBYTECODE: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - ./models:/speech/models:ro
+      - ./state/keys/runtime.key:/speech/keys/runtime.key:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks: [backend]
+    mem_limit: 640m
+    cpus: 0.55
+    pids_limit: 100
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8788/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    logging:
+      options: {max-size: "10m", max-file: "3"}
+
+  db:
+    image: pgvector/pgvector:pg18-trixie
+    restart: unless-stopped
+    env_file:
+      - path: ./private/postgres.env
+        format: raw
+    command: ["postgres", "-c", "shared_buffers=48MB", "-c", "max_connections=45"]
+    volumes:
+      - database:/var/lib/postgresql
+    networks: [backend]
+    mem_limit: 420m
+    cpus: 0.35
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pa", "-d", "pa"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    logging:
+      options: {max-size: "10m", max-file: "3"}
+
+networks:
+  backend:
+  edge:
+    external: true
+    name: ${PA_EDGE_NETWORK:-pa_edge}
+volumes:
+  database:
